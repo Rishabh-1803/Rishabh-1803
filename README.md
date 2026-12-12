@@ -1,144 +1,93 @@
 <h1 align="center">Hi 👋, I'm Rishabh Shah</h1>
 
 <h3 align="center">
-Embedded Software Engineer • Electronics & Communication Engineering Student
+Embedded Systems &amp; Firmware Engineer • Electronics &amp; Communication Engineering (2027)
 </h3>
 
 <p align="center">
-Passionate about Embedded Systems, Embedded Linux, Firmware Development and Low-Level Programming.
+Building reliable embedded systems from silicon and bare-metal bootloaders to Linux kernel drivers.
 </p>
 
 <p align="center">
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=22&pause=1000&center=true&vCenter=true&width=650&lines=Embedded+Systems+Engineer;Embedded+Linux+Developer;Linux+System+Programming;ARM+%7C+STM32+%7C+ESP32+Developer;Always+Learning+Something+New" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=22&pause=1000&center=true&vCenter=true&width=680&lines=Embedded+Firmware+Engineer;Embedded+Linux+%26+Kernel+Driver+Dev;STM32+%7C+ESP32-S3+%7C+ARM64+Developer;FreeRTOS+%7C+Yocto+Scarthgap+%7C+Buildroot;Always+Building+Something+Low-Level" />
+</p>
+
+<p align="center">
+  <a href="https://portfolio.rishabh180306.workers.dev" target="_blank">🌐 Live Portfolio Website</a> &nbsp;•&nbsp;
+  <a href="https://linkedin.com/in/rishabh-shah-" target="_blank">💼 LinkedIn</a> &nbsp;•&nbsp;
+  <a href="mailto:rishabh180306@gmail.com">📧 Email</a>
 </p>
 
 ---
 
 # 👨‍💻 About Me
 
-- 🎓 Final-year **Electronics & Communication Engineering** student from India
-- 🐧 Currently pursuing **Advanced Embedded Linux Development Specialization**
-- 💻 Passionate about **Embedded Linux, Firmware Development, Linux Kernel, Device Drivers and ARM Systems**
-- 🌱 Currently learning **Buildroot, Yocto, Linux Device Drivers and FPGA**
-- 🚀 Interested in **Semiconductor, Embedded Systems and Linux Engineering**
-- 📫 Reach me at **rishabh180306@gmail.com**
+- 🎓 Final-year **B.E. Electronics & Communication Engineering** student at **L.D. College of Engineering, Ahmedabad** (2023–2027 batch, CGPA `8.30 / 10`)
+- ✅ Completed the **Advanced Embedded Linux Development Specialization** (CU Boulder · Coursera, Dec 2026 — Buildroot, Linux Kernel Programming &amp; Yocto Project, Embedded System Topics &amp; Projects)
+- 🔬 Completed an **ASIC RTL-to-GDSII Digital Design &amp; Verification Internship** at **eInfochips (an Arrow company)** using Verilog, VHDL &amp; Synopsys EDA tools
+- 💻 Focusing on **Linux Kernel Drivers, Bare-Metal ARM Cortex-M Bootloaders, FreeRTOS Dual-MCU Systems, and Secured ESP32-S3 IoT Firmware**
+- 🔭 Currently validating **MorseMouse** on physical Raspberry Pi 4 hardware and expanding **interrupt-driven STM32F4 peripheral drivers**
+- 📫 Reach me at **rishabh180306@gmail.com** or visit [**portfolio.rishabh180306.workers.dev**](https://portfolio.rishabh180306.workers.dev)
 
 ---
 
-# 🎯 Career Interests
+# 🛠️ Technical Stack
 
-- Embedded Software Engineering
-- Embedded Linux
-- Linux Kernel Development
-- Device Driver Development
-- Firmware Development
-- ARM Cortex Programming
-- IoT Systems
-- FPGA Design
-- Semiconductor Industry
-
----
-
-# 🛠️ Technical Skills
-
-### Programming Languages
-
+### Programming Languages &amp; HDL
 <p>
-
-<img src="https://skillicons.dev/icons?i=c,cpp,python,bash"/>
-
+  <img src="https://skillicons.dev/icons?i=c,cpp,python,bash,linux,git,cmake" alt="Languages & Core Tools" />
 </p>
 
----
+`C` · `Embedded C` · `C++` · `ARM Assembly` · `Verilog` · `VHDL` · `Python` · `Bash` · `GNU Linker Scripts (.ld)`
 
-### Embedded Platforms
+### Platforms &amp; RTOS / OS
+- **Microcontrollers &amp; SoCs**: `STM32F411 (ARM Cortex-M4)` · `ESP32-S3` · `ESP32` · `AVR (ATmega328P)` · `Raspberry Pi 4 (ARM64)` · `QEMU ARM64`
+- **Firmware &amp; RTOS**: `FreeRTOS` (tasks, queues, mutexes, event groups, timers, watermarks) · `ESP-IDF` · `STM32Cube HAL/LL` · `Bare-Metal Bootloaders` · `SCB->VTOR` · `IWDG` · `NVS / LittleFS`
+- **Embedded Linux &amp; Security**: `Linux Kernel Modules (hid_morse_kbd.ko)` · `Input Subsystem (evdev, /dev/uinput)` · `Character Devices (/dev/morse_hid)` · `SysV Daemons` · `Yocto Scarthgap` · `Buildroot` · `Ed25519 (Monocypher)`
 
-- STM32
-- ESP32
-- ARM Cortex
-- Raspberry Pi
-- Arduino
-
----
-
-### Development Tools
-
-- STM32CubeIDE
-- Keil µVision
-- Arduino IDE
-- MATLAB
-- Git
-- GitHub
-- VS Code
+### Protocols, Tooling &amp; VLSI
+- **Peripherals &amp; Buses**: `UART (USART2 115200 8N1 YMODEM)` · `USB CDC` · `SPI` · `I²C` · `1-Wire` · `GPIO / ADC / PWM` · `MQTT` · `HTTP / REST` · `InfluxDB`
+- **Debug &amp; Verification**: `STM32CubeIDE` · `ST-Link V2 (SWD)` · `OpenOCD` · `GDB` · `Oscilloscope` · `Logic Analyzer` · `Synopsys Design Compiler / STA`
 
 ---
 
-### Embedded Linux
+# 🚀 Featured Engineering Projects
 
-- Linux System Programming
-- Embedded Linux
-- Buildroot
-- Yocto
-- Shell Scripting
-- POSIX APIs
-- Process Management
-- Multithreading
-- Socket Programming
+*(Ordered by low-level engineering depth and system complexity)*
 
----
+### 1. 🐧 [MorseMouse: Linux Kernel Input Handler &amp; Virtual Keyboard](https://github.com/Rishabh-1803/aeld-final-project)
+> **Linux 6.6 · Kernel C · Character Device ABI v1 · Yocto Scarthgap · `/dev/uinput` · QEMU ARM64 / RPi4**
+- Engineered an out-of-tree Linux kernel input handler (`hid_morse_kbd.ko`) with bounded event queueing, shared kernel-side Morse FSM, `/dev/uinput` virtual keyboard injection, and clean USB hotplug lifecycle.
+- Built a versioned diagnostic character device (`/dev/morse_hid`, 128-record ring buffer, `poll`/`ioctl`) paired with the `morsed` SysV daemon, read-only terminal HUD (`morse_hud_client`), and **110 passing automated tests** (52 FSM checks + 58 shared vectors) in a custom `meta-morse-mouse` Yocto layer.
 
-### Communication Protocols
+### 2. 🔐 [STM32 Custom Secure Bootloader](https://github.com/Rishabh-1803/STM32-Custom-Bootloader)
+> **STM32F411CEU6 (ARM Cortex-M4) · Bare-Metal C · Ed25519 (Monocypher) · USB CDC &amp; USART2 YMODEM · IWDG**
+- Partitioned 512 KiB flash into a 64 KiB bootloader (`0x08000000`), 64 KiB active app (`0x08010000` via `SCB->VTOR`), 128 KiB confirmed signed backup (`0x08040000`), and 128 KiB staging candidate (`0x08060000`).
+- Implemented unified **USB CDC &amp; USART2 YMODEM-CRC** staging with Monocypher Ed25519 signature verification, anti-rollback version floor, CRC-32 validation, IWDG trial watchdog rollback, and hardware-verified recovery across **5 OpenOCD/SWD power-cut checkpoints** and **2 active-flash fault injections**.
 
-- UART
-- SPI
-- I²C
-- GPIO
-- MQTT
+### 3. 📊 [Embedded System Health Monitor (FreeRTOS &amp; Dual-MCU)](https://github.com/Rishabh-1803/Health-Monitoring-System-using-HAL)
+> **STM32F411 + ESP32 · FreeRTOS · ESP-IDF · STM32Cube HAL · 460.8 kbps CRC-16 UART**
+- Architected a deterministic 5-task FreeRTOS telemetry pipeline (`vTaskDelayUntil` at 10 Hz, queues, mutexes, event groups, runtime stack/heap watermarks) cross-ported between STM32Cube HAL and dual-core ESP-IDF.
+- Integrated MPU6050 (`I²C`), INA219 (`I²C`), and DS18B20 (`1-Wire`) over a CRC-16 UART bridge to an interactive ESP32 web monitoring dashboard.
 
----
+### 4. 💧 [IoT Water Monitoring &amp; Control System](https://github.com/Rishabh-1803/Water-Monitoring-System)
+> **ESP32-S3 · C++ · 26-Endpoint REST API · Basic Auth / CSRF · MQTT · InfluxDB · SSIP Grant Prototype**
+- Engineered 2,400+ lines of modular C++ firmware with forecast-aware irrigation control, 8-sample trimmed-mean digital ADC filtering, fail-safe latching cutoffs, NVS/LittleFS audit logs, OTA updates, and Telegram alerts.
+- Secured the embedded 26-endpoint JSON HTTP API with HTTP Basic Auth, CSRF enforcement, and per-IP rate limiting.
 
-### Operating Systems
-
-- Linux
-- Windows
-
----
-
-# 📚 Currently Learning
-
-- Linux Kernel Development
-- Linux Device Drivers
-- Buildroot
-- Yocto Project
-- Advanced Embedded Linux
-- FPGA Design
-- ARM Cortex-M Programming
+### 5. 🐾 [Edge AI Wild Animal Detection &amp; Alert System](https://github.com/Rishabh-1803/Wild-Animal-Detection-for-mobile-application)
+> **Raspberry Pi 4 · Python · OpenCV · YOLOv8 / MobileNet · CVMU Hackathon Finalist**
+- Developed a Raspberry Pi 4 computer vision detection prototype with multithreaded capture, live alerts, and CSV event logging for a 24-hour hackathon finale.
 
 ---
 
-# 🚀 Featured Projects
+# 🏆 Verified Certifications &amp; Highlights
 
-## 🌱 Smart Agriculture System
-
-ESP32 based automated irrigation system with real-time sensor monitoring and cloud dashboard.
-
----
-
-## 🤖 Unbiased AI Detection
-
-Machine Learning application for detecting dataset bias and improving fairness.
-
----
-
-## 🌦️ Weather Monitoring System
-
-IoT weather station using ESP32 with environmental monitoring and cloud visualization.
-
----
-
-## 🐧 Embedded Linux Assignments
-
-Linux System Programming, Process Management, Threads, Socket Programming and Buildroot.
+- **Advanced Embedded Linux Development Specialization** (3 Courses: *Linux System Programming &amp; Buildroot*, *Linux Kernel Programming &amp; Yocto Project*, *Linux Embedded System Topics &amp; Projects*) — University of Colorado Boulder · Coursera (Dec 2026) · [Verify Credential](https://coursera.org/verify/specialization/5DLPSCZQT6H0)
+- **VLSI Digital Design — Chip Design &amp; Verilog Programming** — Infosys Springboard
+- **Embedded C Masterclass &amp; Embedded Systems Design** (8051, ARM Cortex-M4, PIC, NodeMCU) — Pantech Prolabs
+- **SSIP Government Prototype Grant Recipient** (Govt. of Gujarat, LDCE SSIP Cell) — IoT Water Monitoring &amp; Smart Agriculture
+- **CVMU Hackathon Finalist** · **ASIC RTL-to-GDSII Intern (eInfochips)** · **Technical Member, IETE**
 
 ---
 
@@ -166,36 +115,16 @@ src="https://raw.githubusercontent.com/Rishabh-1803/Rishabh-1803/languages-outpu
 
 ---
 
-# 🏆 Certifications
-
-- Advanced Embedded Linux Development Specialization
-- Cisco CCNA Equivalent 
-- MATLAB
-- Python Programming
-- Internet of Things (IoT)
-
----
-
-# 🏅 Achievements
-
-- Multiple Embedded Systems Projects
-- Linux System Programming Projects
-- IoT Solutions using ESP32
-- AI & Machine Learning Applications
-- Open Source Contributions
-
----
-
 # 🌐 Connect With Me
 
 <p align="left">
 
-<a href="https://www.linkedin.com/in/rishabh-shah-/">
-<img src="https://skillicons.dev/icons?i=linkedin"/>
+<a href="https://www.linkedin.com/in/rishabh-shah-">
+<img src="https://skillicons.dev/icons?i=linkedin" alt="LinkedIn"/>
 </a>
 
 <a href="mailto:rishabh180306@gmail.com">
-<img src="https://skillicons.dev/icons?i=gmail"/>
+<img src="https://skillicons.dev/icons?i=gmail" alt="Email"/>
 </a>
 
 </p>
