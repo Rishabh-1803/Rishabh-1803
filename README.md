@@ -55,7 +55,7 @@ Building reliable embedded systems from silicon and bare-metal bootloaders to Li
 
 *(Ordered by low-level engineering depth and system complexity)*
 
-### 1. 🐧 [MorseMouse: Linux Kernel Input Handler &amp; Virtual Keyboard](https://github.com/Rishabh-1803/aeld-final-project)
+### 1. 🐧 [MorseMouse: Linux Kernel Input Handler &amp; Virtual Keyboard](https://github.com/Rishabh-1803/Morse-Mouse)
 > **Linux 6.6 · Kernel C · Character Device ABI v1 · Yocto Scarthgap · `/dev/uinput` · QEMU ARM64 / RPi4**
 - Engineered an out-of-tree Linux kernel input handler (`hid_morse_kbd.ko`) with bounded event queueing, shared kernel-side Morse FSM, `/dev/uinput` virtual keyboard injection, and clean USB hotplug lifecycle.
 - Built a versioned diagnostic character device (`/dev/morse_hid`, 128-record ring buffer, `poll`/`ioctl`) paired with the `morsed` SysV daemon, read-only terminal HUD (`morse_hud_client`), and **110 passing automated tests** (52 FSM checks + 58 shared vectors) in a custom `meta-morse-mouse` Yocto layer.
