@@ -61,9 +61,10 @@ Building reliable embedded systems from silicon and bare-metal bootloaders to Li
 - Built a versioned diagnostic character device (`/dev/morse_hid`, 128-record ring buffer, `poll`/`ioctl`) paired with the `morsed` SysV daemon, read-only terminal HUD (`morse_hud_client`), and **110 passing automated tests** (52 FSM checks + 58 shared vectors) in a custom `meta-morse-mouse` Yocto layer.
 
 ### 2. 🔐 [STM32 Custom Secure Bootloader](https://github.com/Rishabh-1803/STM32-Custom-Bootloader)
-> **STM32F411CEU6 (ARM Cortex-M4) · Bare-Metal C · Ed25519 (Monocypher) · USB CDC &amp; USART2 YMODEM · IWDG**
+> **STM32F411CEU6 (ARM Cortex-M4) · Bare-Metal C · Ed25519 + ChaCha20-Poly1305 (F4E1) · USB CDC &amp; USART2 YMODEM · IWDG · Offline Signing**
 - Partitioned 512 KiB flash into a 64 KiB bootloader (`0x08000000`), 64 KiB active app (`0x08010000` via `SCB->VTOR`), 128 KiB confirmed signed backup (`0x08040000`), and 128 KiB staging candidate (`0x08060000`).
-- Implemented unified **USB CDC &amp; USART2 YMODEM-CRC** staging with Monocypher Ed25519 signature verification, anti-rollback version floor, CRC-32 validation, IWDG trial watchdog rollback, and hardware-verified recovery across **5 OpenOCD/SWD power-cut checkpoints** and **2 active-flash fault injections**.
+- Implemented unified **USB CDC &amp; USART2 YMODEM-CRC** staging with Monocypher Ed25519 signature + `F4E1` **ChaCha20-Poly1305** encrypted envelopes (reached v10 after 5 rejection tests &amp; v9 watchdog rollback), IWDG trial rollback, **5 OpenOCD/SWD power-cut checkpoints**, **2 flash fault injections**, and an **ESP32-S3 relay bench** passing **6 cold starts** + missing-heartbeat detection.
+- Built a Windows desktop updater (`desktop_updater.py`), a multi-role offline signing station (`offline_station.py`, network-disabled container CI), an opt-in 49-checkpoint version-floor simulation, and **80 passing host unit tests**.
 
 ### 3. 📊 [Embedded System Health Monitor (FreeRTOS &amp; Dual-MCU)](https://github.com/Rishabh-1803/Health-Monitoring-System-using-HAL)
 > **STM32F411 + ESP32 · FreeRTOS · ESP-IDF · STM32Cube HAL · 460.8 kbps CRC-16 UART**
