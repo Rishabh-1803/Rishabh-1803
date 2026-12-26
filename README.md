@@ -58,13 +58,13 @@ Building reliable embedded systems from silicon and bare-metal bootloaders to Li
 ### 1. 🐧 [MorseMouse: Linux Kernel Input Handler &amp; Virtual Keyboard](https://github.com/Rishabh-1803/Morse-Mouse)
 > **Linux 6.6 · Kernel C · Character Device ABI v1 · Yocto Scarthgap · `/dev/uinput` · QEMU ARM64 / RPi4**
 - Engineered an out-of-tree Linux kernel input handler (`hid_morse_kbd.ko`) with bounded event queueing, shared kernel-side Morse FSM, `/dev/uinput` virtual keyboard injection, and clean USB hotplug lifecycle.
-- Built a versioned diagnostic character device (`/dev/morse_hid`, 128-record ring buffer, `poll`/`ioctl`) paired with the `morsed` SysV daemon, read-only terminal HUD (`morse_hud_client`), and **110 passing automated tests** (52 FSM checks + 58 shared vectors) in a custom `meta-morse-mouse` Yocto layer.
+- Built a versioned diagnostic character device (`/dev/morse_hid`, 128-record ring buffer, `poll`/`ioctl`) paired with the `morsed` SysV daemon, read-only terminal HUD (`morse_hud_client`), **110 passing automated tests** (52 FSM checks + 58 shared vectors), and packaged **`v0.4.0`** Yocto images for QEMU ARM64 (`6.6.151`, automated smoke tests) and Raspberry Pi 4 (`6.6.63-v8`, offline-verified BCM43455 Wi-Fi).
 
 ### 2. 🔐 [STM32 Custom Secure Bootloader](https://github.com/Rishabh-1803/STM32-Custom-Bootloader)
 > **STM32F411CEU6 (ARM Cortex-M4) · Bare-Metal C · Ed25519 + ChaCha20-Poly1305 (F4E1) · USB CDC &amp; USART2 YMODEM · IWDG · Offline Signing**
 - Partitioned 512 KiB flash into a 64 KiB bootloader (`0x08000000`), 64 KiB active app (`0x08010000` via `SCB->VTOR`), 128 KiB confirmed signed backup (`0x08040000`), and 128 KiB staging candidate (`0x08060000`).
 - Implemented unified **USB CDC &amp; USART2 YMODEM-CRC** staging with Monocypher Ed25519 signature + `F4E1` **ChaCha20-Poly1305** encrypted envelopes (reached v10 after 5 rejection tests &amp; v9 watchdog rollback), IWDG trial rollback, **5 OpenOCD/SWD power-cut checkpoints**, **2 flash fault injections**, and an **ESP32-S3 relay bench** passing **6 cold starts** + missing-heartbeat detection.
-- Built a Windows desktop updater (`desktop_updater.py`), a multi-role offline signing station (`offline_station.py`, network-disabled container CI), an opt-in 49-checkpoint version-floor simulation, and **80 passing host unit tests**.
+- Built a Windows desktop updater (`desktop_updater.py` / **`v0.3.0` release** with `BlackpillUpdater.exe` &amp; signed `v7` blank-board HEX), a multi-role offline signing station (`offline_station.py`, network-disabled container CI), 40/49-checkpoint boot simulations, and **80 passing host unit tests**.
 
 ### 3. 📊 [Embedded System Health Monitor (FreeRTOS &amp; Dual-MCU)](https://github.com/Rishabh-1803/Health-Monitoring-System-using-HAL)
 > **STM32F411 + ESP32 · FreeRTOS · ESP-IDF · STM32Cube HAL · 460.8 kbps CRC-16 UART**
